@@ -17,6 +17,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedHelpingZoneRouteImport } from './routes/_authenticated/helping-zone'
 import { Route as ReaderIndexRouteImport } from './routes/_reader/index'
 import { Route as ReaderAnnouncementsRouteImport } from './routes/_reader/announcements'
 import { Route as ReaderContactRouteImport } from './routes/_reader/contact'
@@ -75,6 +76,12 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedHelpingZoneRoute =
+  AuthenticatedHelpingZoneRouteImport.update({
+    id: '/helping-zone',
+    path: '/helping-zone',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ReaderIndexRoute = ReaderIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -179,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/helping-zone': typeof AuthenticatedHelpingZoneRoute
   '/announcements': typeof ReaderAnnouncementsRoute
   '/contact': typeof ReaderContactRoute
   '/nadia-nawaz': typeof ReaderNadiaNawazRoute
@@ -206,6 +214,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/helping-zone': typeof AuthenticatedHelpingZoneRoute
   '/announcements': typeof ReaderAnnouncementsRoute
   '/contact': typeof ReaderContactRoute
   '/nadia-nawaz': typeof ReaderNadiaNawazRoute
@@ -235,6 +244,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/helping-zone': typeof AuthenticatedHelpingZoneRoute
   '/_reader/announcements': typeof ReaderAnnouncementsRoute
   '/_reader/contact': typeof ReaderContactRoute
   '/_reader/nadia-nawaz': typeof ReaderNadiaNawazRoute
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/admin'
+    | '/helping-zone'
     | '/announcements'
     | '/contact'
     | '/nadia-nawaz'
@@ -292,6 +303,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/admin'
+    | '/helping-zone'
     | '/announcements'
     | '/contact'
     | '/nadia-nawaz'
@@ -320,6 +332,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/_authenticated/admin'
+    | '/_authenticated/helping-zone'
     | '/_reader/announcements'
     | '/_reader/contact'
     | '/_reader/nadia-nawaz'
@@ -413,6 +426,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/helping-zone': {
+      id: '/_authenticated/helping-zone'
+      path: '/helping-zone'
+      fullPath: '/helping-zone'
+      preLoaderRoute: typeof AuthenticatedHelpingZoneRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_reader/': {
@@ -553,10 +573,12 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedHelpingZoneRoute: typeof AuthenticatedHelpingZoneRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedHelpingZoneRoute: AuthenticatedHelpingZoneRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

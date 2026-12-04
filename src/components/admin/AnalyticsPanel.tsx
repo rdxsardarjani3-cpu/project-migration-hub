@@ -11,7 +11,7 @@ const n = (v: number | string | null | undefined) => Number(v ?? 0).toLocaleStri
 const shortDay = (d: string) => new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short" });
 const tooltipStyle = { background: "var(--popover)", border: "1px solid var(--border)", borderRadius: 8, color: "var(--popover-foreground)" };
 
-function Card({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
+function Card({ title, hint, children }: { title: string; hint?: string | undefined; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-border bg-card-grad p-4 sm:p-5">
       <h3 className="font-display text-xl">{title}</h3>
