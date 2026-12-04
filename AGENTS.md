@@ -35,7 +35,7 @@ InstallAppButton must invoke the native browser prompt directly on click; use th
 
 Keep the Novels Forever experience in TanStack file routes and domain modules under `src/lib`; this keeps shareable pages distinct and server-only operations behind explicit boundaries.
 
-Author directory previews reuse the catalog's real novels and shared BookCover, not invented portraits, so collections stay accurate.
+Author previews reuse real catalog novels + BookCover, never invented portraits.
 
 Keep owner privileges only in `user_roles` checked by `has_role`, and link migrated accounts through the server-only `legacy_user_imports` table after verified email; client input never grants access.
 
@@ -48,10 +48,10 @@ Reader accounts use Lovable Cloud email+password only; `createReaderAccount` ret
 
 Signup sends a validated ISO country into profile metadata and displays only aggregate counts from `get_reader_countries`; the human checkbox is a client-side declaration, not CAPTCHA, so it must never be used as an authorization or bot-protection boundary.
 
-Owner access is one pre-created account holding the admin row in `user_roles`; no trigger grants roles on sign-up (`on_auth_user_created_admin` was dropped), because with email confirmation off an email is not proof of ownership.
+Owner signs in on /login (admin → /admin); /auth just redirects there, so no owner entry is visible. Owner access is one pre-created account holding the admin row in `user_roles`; no trigger grants roles on sign-up (`on_auth_user_created_admin` was dropped), because with email confirmation off an email is not proof of ownership.
 
 
-Server-side module caches hold plain data only, never pending promises; workerd drops promises settled outside the request that created them.
+Server-side module caches hold plain data only only (no pending promises: workerd drops them).
 
 Episode videos come from YouTube or Google Drive (`gd-<fileId>`, played via Drive's /preview embed) and must play inside the site; legacy `tb-` TeraBox ids are kept only so the owner can replace them, because TeraBox blocks off-site playback.
 
@@ -69,7 +69,7 @@ Reader-facing Long novels uses `matchesShelf` to group complete and ongoing shel
 Reader payments go through Safepay hosted checkout (`src/lib/safepay.*`); access is granted only server-side by `complete_payment` after a verified return signature or webhook, because the owner rejected manual key approval.
 
 GetPay payment code never uses the service-role client: checkout calls `start_getpay_payment`/`set_getpay_tracker` with the reader's session, and the webhook/return call `server_complete_getpay` with `GETPAY_DB_TOKEN` (hash-checked in `payment_server_keys`), so payments work on Vercel where no master key exists.
-The app deploys to both Lovable hosting and Vercel: on Vercel (`VERCEL` set), `vite.config.ts` forces this project's public Lovable Cloud URL/publishable key and `src/server.ts` mirrors them into `process.env`, because leftover Vercel settings from the old site pointed at the previous backend. Server code that must run on Vercel never needs the service-role key (it does not exist there).
+Deploys to Lovable and Vercel; on Vercel (`VERCEL` set) `vite.config.ts` forces this Cloud URL/publishable key and `src/server.ts` mirrors them to `process.env`, since old Vercel settings pointed at the previous backend. No service-role key there.
 Owner-editable site-wide values (e.g. Nadia's photo) live in the single-row `site_settings` table; uploaded photos reuse the `novel-covers` store and `is_registered_cover` allows them, so no new public bucket is needed.
 
 Database schema lives in one consolidated migration (`drizzle/migrations/0000_novels_forever_schema.sql`) applied through Lovable's migration tool; the archive's unused signup-verification and deprecated session functions were dropped to keep triggers on sign-up minimal.
@@ -82,4 +82,4 @@ Novel view numbers come only from `novel_stats.views` (bumped by `countListen` w
 
 Reader pages live under `src/routes/_reader/` (signed-out visitors go to `/login`); only `/login`, `/auth`, `/reset-password` and `/api` stay open, because the owner requires an account.
 
-Announcement files use the private `announcements` bucket + signed URLs (workspace blocks public buckets). The `owner_lock` code gates only the `/auth` UI; the account password stays the real boundary.
+Announcement files use the private `announcements` bucket + signed URLs (workspace blocks public buckets). The account password and admin role are the real boundary.

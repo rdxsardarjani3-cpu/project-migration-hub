@@ -108,7 +108,7 @@ function AdminPage() {
     await qc.cancelQueries();
     qc.clear();
     await supabase.auth.signOut();
-    void navigate({ to: "/auth", replace: true });
+    void navigate({ to: "/login", replace: true });
   };
 
   const sections: { id: Tab; label: string; icon: typeof BookOpen; badge?: number }[] = [

@@ -22,7 +22,7 @@ describe("App routing", () => {
     for (const path of ["/", "/novels", "/novels/some-novel", "/authors", "/playlists", "/pdfs", "/plans", "/read/some-novel", "/requests", "/contact", "/nadia-nawaz"]) {
       expect(gated(path), path).toBe(true);
     }
-    for (const path of ["/login", "/auth", "/reset-password"]) {
+    for (const path of ["/login", "/reset-password"]) {
       expect(gated(path), path).toBe(false);
     }
   });

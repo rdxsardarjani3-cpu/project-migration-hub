@@ -306,8 +306,6 @@ function LoginPage() {
         {!forgot && <ReaderCountries />}
 
         <p className="mt-8 text-center text-xs text-muted-foreground">
-          Site owner? <Link to="/auth" className="text-primary hover:underline">Owner sign-in</Link>
-          <span className="mx-2">·</span>
           <Link to="/" className="hover:text-primary">Back to the library</Link>
         </p>
       </section>

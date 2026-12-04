@@ -116,11 +116,7 @@ export function SiteHeader() {
               </Button>
             </div>
           )}
-          {ownerUser === null ? (
-            <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-              <Link to="/auth" aria-label="Owner sign in">Owner sign in</Link>
-            </Button>
-          ) : ownerUser && ownerAccess ? (
+          {ownerUser && ownerAccess ? (
             <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
               <Link to="/admin">Owner area</Link>
             </Button>
@@ -159,16 +155,7 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          {ownerUser === null ? (
-            <Link
-              to="/auth"
-              onClick={() => setOpen(false)}
-              aria-label="Owner sign in"
-              className="block rounded-md px-3 py-3 text-base text-muted-foreground"
-            >
-              Owner sign in
-            </Link>
-          ) : ownerUser && ownerAccess ? (
+          {ownerUser && ownerAccess ? (
             <Link
               to="/admin"
               onClick={() => setOpen(false)}
