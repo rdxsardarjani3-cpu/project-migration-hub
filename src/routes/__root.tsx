@@ -9,9 +9,29 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { toast } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { supabase } from "@/integrations/supabase/client";
+import { Toaster } from "@/components/ui/sonner";
+import { PersistentPlayer } from "@/components/site/PersistentPlayer";
+import { RatingPopup } from "@/components/site/RatingPopup";
+import { SingleDeviceGuard } from "@/components/site/SingleDeviceGuard";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { LoginDialog } from "@/components/site/LoginDialog";
+import { IntroOverlay } from "@/components/site/IntroOverlay";
+import { WelcomeVoice } from "@/components/site/WelcomeVoice";
+import { YoutubePopup } from "@/components/site/YoutubePopup";
+import { AgentLauncher } from "@/components/site/AgentLauncher";
+import { FloatingRequestBox } from "@/components/site/FloatingRequestBox";
+import { MobileTabBar } from "@/components/site/MobileTabBar";
+import { setupServiceWorker } from "@/lib/pwa";
+import { applyCatalogOverrides, getCatalogOverridesSnapshot } from "@/lib/catalog";
+import { loadCatalog } from "@/lib/catalog-live";
+import { activateReaderSession } from "@/lib/single-device";
+import { useAccount } from "@/lib/account";
 
 function NotFoundComponent() {
   return (
@@ -74,28 +94,49 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Admin novel/video edits load before any page loader runs, so new novels resolve everywhere.
+  beforeLoad: async () => {
+    await loadCatalog();
+  },
+  // Sent to the browser with the page so the first render matches the server.
+  loader: () => ({ catalog: getCatalogOverridesSnapshot() }),
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
+    // Each content route, / included, sets its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
+      { name: "apple-mobile-web-app-title", content: "Novels Forever" },
+      { name: "theme-color", content: "#0f1d24" },
+      { title: "Novels Forever — Urdu Audio Novel Library" },
+      {
+        name: "description",
+        content: "Listen to Urdu audio novels from the Novels Forever YouTube channel, arranged by category, author and playlist.",
+      },
+      { name: "author", content: "Novels Forever" },
+      { property: "og:title", content: "Novels Forever — Urdu Audio Novel Library" },
+      {
+        property: "og:description",
+        content: "Urdu audio novels by category, author and playlist, with reviews, PDFs and an AI librarian.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://i.ytimg.com" },
     ],
   }),
   shellComponent: RootShell,
@@ -120,11 +161,56 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  // Signed-out visitors only get the sign-in pages, so the listening tools stay hidden.
+  const signedIn = Boolean(useAccount());
+  // Idempotent: installs the server's catalog version before children render.
+  applyCatalogOverrides(Route.useLoaderData().catalog);
+
+  useEffect(() => {
+    setupServiceWorker();
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      if (event === "SIGNED_IN" && session) {
+        void activateReaderSession(session.access_token).catch(async () => {
+          await supabase.auth.signOut({ scope: "local" });
+          toast.error("We could not protect this sign-in. Please check your connection and sign in again.");
+        });
+      }
+      if (event === "SIGNED_OUT") queryClient.setQueryData(["owner-session"], null);
+      router.invalidate();
+      if (event !== "SIGNED_OUT") {
+        void queryClient.invalidateQueries({ queryKey: ["owner-session"] });
+      }
+    });
+    return () => data.subscription.unsubscribe();
+  }, [queryClient, router]);
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <IntroOverlay />
+      <WelcomeVoice />
+      <div className="pb-tabbar flex min-h-screen flex-col lg:pb-0">
+        <SiteHeader />
+        <main className="flex-1">
+          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </div>
+      <SingleDeviceGuard />
+      <LoginDialog />
+      {signedIn ? (
+        <>
+          <PersistentPlayer />
+          <RatingPopup />
+          <YoutubePopup />
+          <MobileTabBar />
+          <AgentLauncher />
+          <FloatingRequestBox />
+        </>
+      ) : null}
+      <Toaster position="top-center" />
     </QueryClientProvider>
   );
 }

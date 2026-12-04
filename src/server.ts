@@ -3,6 +3,22 @@ import "./lib/error-capture";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
+// Vercel only gets the public build-time values; mirror them for server code that reads
+// process.env (sign-in checks, device protection, payments). On Vercel the build's values
+// always win so stale Vercel settings can't point the server at an old backend.
+if (typeof process !== "undefined" && process.env) {
+  const onVercel = import.meta.env["VITE_HOSTED_ON_VERCEL"] === "1" || Boolean(process.env["VERCEL"]);
+  const url = import.meta.env["VITE_SUPABASE_URL"];
+  const key = import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+  if (onVercel && url && key) {
+    process.env["SUPABASE_URL"] = url;
+    process.env["SUPABASE_PUBLISHABLE_KEY"] = key;
+  } else {
+    process.env["SUPABASE_URL"] ??= url;
+    process.env["SUPABASE_PUBLISHABLE_KEY"] ??= key;
+  }
+}
+
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };

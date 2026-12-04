@@ -14,4 +14,16 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("puts every reader page behind sign-in and leaves only the sign-in pages open", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const gated = (path: string) => router.matchRoutes(path).some((m) => m.routeId === "/_reader");
+
+    for (const path of ["/", "/novels", "/novels/some-novel", "/authors", "/playlists", "/pdfs", "/plans", "/read/some-novel", "/requests", "/contact", "/nadia-nawaz"]) {
+      expect(gated(path), path).toBe(true);
+    }
+    for (const path of ["/login", "/auth", "/reset-password"]) {
+      expect(gated(path), path).toBe(false);
+    }
+  });
 });

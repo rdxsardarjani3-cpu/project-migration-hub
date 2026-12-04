@@ -9,50 +9,609 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as ReaderRouteRouteImport } from './routes/_reader/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as ReaderIndexRouteImport } from './routes/_reader/index'
+import { Route as ReaderAnnouncementsRouteImport } from './routes/_reader/announcements'
+import { Route as ReaderContactRouteImport } from './routes/_reader/contact'
+import { Route as ReaderNadiaNawazRouteImport } from './routes/_reader/nadia-nawaz'
+import { Route as ReaderPdfsRouteImport } from './routes/_reader/pdfs'
+import { Route as ReaderPlansRouteImport } from './routes/_reader/plans'
+import { Route as ReaderPlaylistsRouteImport } from './routes/_reader/playlists'
+import { Route as ReaderRequestsRouteImport } from './routes/_reader/requests'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as ReaderAuthorsIndexRouteImport } from './routes/_reader/authors/index'
+import { Route as ReaderAuthorsSlugRouteImport } from './routes/_reader/authors/$slug'
+import { Route as ReaderNovelsIndexRouteImport } from './routes/_reader/novels/index'
+import { Route as ReaderNovelsSlugRouteImport } from './routes/_reader/novels/$slug'
+import { Route as ReaderReadSlugRouteImport } from './routes/_reader/read.$slug'
+import { Route as ApiPublicCoverSplatRouteImport } from './routes/api/public/cover.$'
+import { Route as ApiPublicGetpayReturnRouteImport } from './routes/api/public/getpay/return'
+import { Route as ApiPublicGetpayWebhookRouteImport } from './routes/api/public/getpay/webhook'
+import { Route as ApiPublicSafepayReturnRouteImport } from './routes/api/public/safepay/return'
+import { Route as ApiPublicSafepayWebhookRouteImport } from './routes/api/public/safepay/webhook'
 
-const IndexRoute = IndexRouteImport.update({
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReaderRouteRoute = ReaderRouteRouteImport.update({
+  id: '/_reader',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ReaderIndexRoute = ReaderIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderAnnouncementsRoute = ReaderAnnouncementsRouteImport.update({
+  id: '/announcements',
+  path: '/announcements',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderContactRoute = ReaderContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderNadiaNawazRoute = ReaderNadiaNawazRouteImport.update({
+  id: '/nadia-nawaz',
+  path: '/nadia-nawaz',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderPdfsRoute = ReaderPdfsRouteImport.update({
+  id: '/pdfs',
+  path: '/pdfs',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderPlansRoute = ReaderPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderPlaylistsRoute = ReaderPlaylistsRouteImport.update({
+  id: '/playlists',
+  path: '/playlists',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderRequestsRoute = ReaderRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReaderAuthorsIndexRoute = ReaderAuthorsIndexRouteImport.update({
+  id: '/authors/',
+  path: '/authors/',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderAuthorsSlugRoute = ReaderAuthorsSlugRouteImport.update({
+  id: '/authors/$slug',
+  path: '/authors/$slug',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderNovelsIndexRoute = ReaderNovelsIndexRouteImport.update({
+  id: '/novels/',
+  path: '/novels/',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderNovelsSlugRoute = ReaderNovelsSlugRouteImport.update({
+  id: '/novels/$slug',
+  path: '/novels/$slug',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ReaderReadSlugRoute = ReaderReadSlugRouteImport.update({
+  id: '/read/$slug',
+  path: '/read/$slug',
+  getParentRoute: () => ReaderRouteRoute,
+} as any)
+const ApiPublicCoverSplatRoute = ApiPublicCoverSplatRouteImport.update({
+  id: '/api/public/cover/$',
+  path: '/api/public/cover/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicGetpayReturnRoute = ApiPublicGetpayReturnRouteImport.update({
+  id: '/api/public/getpay/return',
+  path: '/api/public/getpay/return',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicGetpayWebhookRoute = ApiPublicGetpayWebhookRouteImport.update({
+  id: '/api/public/getpay/webhook',
+  path: '/api/public/getpay/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSafepayReturnRoute = ApiPublicSafepayReturnRouteImport.update({
+  id: '/api/public/safepay/return',
+  path: '/api/public/safepay/return',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSafepayWebhookRoute = ApiPublicSafepayWebhookRouteImport.update({
+  id: '/api/public/safepay/webhook',
+  path: '/api/public/safepay/webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
+  '/': typeof ReaderIndexRoute
+  '/auth': typeof AuthRoute
+  '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/announcements': typeof ReaderAnnouncementsRoute
+  '/contact': typeof ReaderContactRoute
+  '/nadia-nawaz': typeof ReaderNadiaNawazRoute
+  '/pdfs': typeof ReaderPdfsRoute
+  '/plans': typeof ReaderPlansRoute
+  '/playlists': typeof ReaderPlaylistsRoute
+  '/requests': typeof ReaderRequestsRoute
+  '/api/chat': typeof ApiChatRoute
+  '/authors/$slug': typeof ReaderAuthorsSlugRoute
+  '/novels/$slug': typeof ReaderNovelsSlugRoute
+  '/read/$slug': typeof ReaderReadSlugRoute
+  '/authors/': typeof ReaderAuthorsIndexRoute
+  '/novels/': typeof ReaderNovelsIndexRoute
+  '/api/public/cover/$': typeof ApiPublicCoverSplatRoute
+  '/api/public/getpay/return': typeof ApiPublicGetpayReturnRoute
+  '/api/public/getpay/webhook': typeof ApiPublicGetpayWebhookRoute
+  '/api/public/safepay/return': typeof ApiPublicSafepayReturnRoute
+  '/api/public/safepay/webhook': typeof ApiPublicSafepayWebhookRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
+  '/': typeof ReaderIndexRoute
+  '/auth': typeof AuthRoute
+  '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/announcements': typeof ReaderAnnouncementsRoute
+  '/contact': typeof ReaderContactRoute
+  '/nadia-nawaz': typeof ReaderNadiaNawazRoute
+  '/pdfs': typeof ReaderPdfsRoute
+  '/plans': typeof ReaderPlansRoute
+  '/playlists': typeof ReaderPlaylistsRoute
+  '/requests': typeof ReaderRequestsRoute
+  '/api/chat': typeof ApiChatRoute
+  '/authors/$slug': typeof ReaderAuthorsSlugRoute
+  '/novels/$slug': typeof ReaderNovelsSlugRoute
+  '/read/$slug': typeof ReaderReadSlugRoute
+  '/authors': typeof ReaderAuthorsIndexRoute
+  '/novels': typeof ReaderNovelsIndexRoute
+  '/api/public/cover/$': typeof ApiPublicCoverSplatRoute
+  '/api/public/getpay/return': typeof ApiPublicGetpayReturnRoute
+  '/api/public/getpay/webhook': typeof ApiPublicGetpayWebhookRoute
+  '/api/public/safepay/return': typeof ApiPublicSafepayReturnRoute
+  '/api/public/safepay/webhook': typeof ApiPublicSafepayWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/_reader': typeof ReaderRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/login': typeof LoginRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_reader/announcements': typeof ReaderAnnouncementsRoute
+  '/_reader/contact': typeof ReaderContactRoute
+  '/_reader/nadia-nawaz': typeof ReaderNadiaNawazRoute
+  '/_reader/pdfs': typeof ReaderPdfsRoute
+  '/_reader/plans': typeof ReaderPlansRoute
+  '/_reader/playlists': typeof ReaderPlaylistsRoute
+  '/_reader/requests': typeof ReaderRequestsRoute
+  '/api/chat': typeof ApiChatRoute
+  '/_reader/': typeof ReaderIndexRoute
+  '/_reader/authors/$slug': typeof ReaderAuthorsSlugRoute
+  '/_reader/novels/$slug': typeof ReaderNovelsSlugRoute
+  '/_reader/read/$slug': typeof ReaderReadSlugRoute
+  '/_reader/authors/': typeof ReaderAuthorsIndexRoute
+  '/_reader/novels/': typeof ReaderNovelsIndexRoute
+  '/api/public/cover/$': typeof ApiPublicCoverSplatRoute
+  '/api/public/getpay/return': typeof ApiPublicGetpayReturnRoute
+  '/api/public/getpay/webhook': typeof ApiPublicGetpayWebhookRoute
+  '/api/public/safepay/return': typeof ApiPublicSafepayReturnRoute
+  '/api/public/safepay/webhook': typeof ApiPublicSafepayWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/login'
+    | '/reset-password'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/admin'
+    | '/announcements'
+    | '/contact'
+    | '/nadia-nawaz'
+    | '/pdfs'
+    | '/plans'
+    | '/playlists'
+    | '/requests'
+    | '/api/chat'
+    | '/authors/$slug'
+    | '/novels/$slug'
+    | '/read/$slug'
+    | '/authors/'
+    | '/novels/'
+    | '/api/public/cover/$'
+    | '/api/public/getpay/return'
+    | '/api/public/getpay/webhook'
+    | '/api/public/safepay/return'
+    | '/api/public/safepay/webhook'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/login'
+    | '/reset-password'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/admin'
+    | '/announcements'
+    | '/contact'
+    | '/nadia-nawaz'
+    | '/pdfs'
+    | '/plans'
+    | '/playlists'
+    | '/requests'
+    | '/api/chat'
+    | '/authors/$slug'
+    | '/novels/$slug'
+    | '/read/$slug'
+    | '/authors'
+    | '/novels'
+    | '/api/public/cover/$'
+    | '/api/public/getpay/return'
+    | '/api/public/getpay/webhook'
+    | '/api/public/safepay/return'
+    | '/api/public/safepay/webhook'
+  id:
+    | '__root__'
+    | '/_authenticated'
+    | '/_reader'
+    | '/auth'
+    | '/login'
+    | '/reset-password'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/_authenticated/admin'
+    | '/_reader/announcements'
+    | '/_reader/contact'
+    | '/_reader/nadia-nawaz'
+    | '/_reader/pdfs'
+    | '/_reader/plans'
+    | '/_reader/playlists'
+    | '/_reader/requests'
+    | '/api/chat'
+    | '/_reader/'
+    | '/_reader/authors/$slug'
+    | '/_reader/novels/$slug'
+    | '/_reader/read/$slug'
+    | '/_reader/authors/'
+    | '/_reader/novels/'
+    | '/api/public/cover/$'
+    | '/api/public/getpay/return'
+    | '/api/public/getpay/webhook'
+    | '/api/public/safepay/return'
+    | '/api/public/safepay/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  ReaderRouteRoute: typeof ReaderRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  LoginRoute: typeof LoginRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiChatRoute: typeof ApiChatRoute
+  ApiPublicCoverSplatRoute: typeof ApiPublicCoverSplatRoute
+  ApiPublicGetpayReturnRoute: typeof ApiPublicGetpayReturnRoute
+  ApiPublicGetpayWebhookRoute: typeof ApiPublicGetpayWebhookRoute
+  ApiPublicSafepayReturnRoute: typeof ApiPublicSafepayReturnRoute
+  ApiPublicSafepayWebhookRoute: typeof ApiPublicSafepayWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_reader': {
+      id: '/_reader'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof ReaderRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_reader/': {
+      id: '/_reader/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+      preLoaderRoute: typeof ReaderIndexRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/announcements': {
+      id: '/_reader/announcements'
+      path: '/announcements'
+      fullPath: '/announcements'
+      preLoaderRoute: typeof ReaderAnnouncementsRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/contact': {
+      id: '/_reader/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ReaderContactRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/nadia-nawaz': {
+      id: '/_reader/nadia-nawaz'
+      path: '/nadia-nawaz'
+      fullPath: '/nadia-nawaz'
+      preLoaderRoute: typeof ReaderNadiaNawazRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/pdfs': {
+      id: '/_reader/pdfs'
+      path: '/pdfs'
+      fullPath: '/pdfs'
+      preLoaderRoute: typeof ReaderPdfsRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/plans': {
+      id: '/_reader/plans'
+      path: '/plans'
+      fullPath: '/plans'
+      preLoaderRoute: typeof ReaderPlansRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/playlists': {
+      id: '/_reader/playlists'
+      path: '/playlists'
+      fullPath: '/playlists'
+      preLoaderRoute: typeof ReaderPlaylistsRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/requests': {
+      id: '/_reader/requests'
+      path: '/requests'
+      fullPath: '/requests'
+      preLoaderRoute: typeof ReaderRequestsRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_reader/authors/': {
+      id: '/_reader/authors/'
+      path: '/authors'
+      fullPath: '/authors/'
+      preLoaderRoute: typeof ReaderAuthorsIndexRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/authors/$slug': {
+      id: '/_reader/authors/$slug'
+      path: '/authors/$slug'
+      fullPath: '/authors/$slug'
+      preLoaderRoute: typeof ReaderAuthorsSlugRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/novels/': {
+      id: '/_reader/novels/'
+      path: '/novels'
+      fullPath: '/novels/'
+      preLoaderRoute: typeof ReaderNovelsIndexRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/novels/$slug': {
+      id: '/_reader/novels/$slug'
+      path: '/novels/$slug'
+      fullPath: '/novels/$slug'
+      preLoaderRoute: typeof ReaderNovelsSlugRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/_reader/read/$slug': {
+      id: '/_reader/read/$slug'
+      path: '/read/$slug'
+      fullPath: '/read/$slug'
+      preLoaderRoute: typeof ReaderReadSlugRouteImport
+      parentRoute: typeof ReaderRouteRoute
+    }
+    '/api/public/cover/$': {
+      id: '/api/public/cover/$'
+      path: '/api/public/cover/$'
+      fullPath: '/api/public/cover/$'
+      preLoaderRoute: typeof ApiPublicCoverSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/getpay/return': {
+      id: '/api/public/getpay/return'
+      path: '/api/public/getpay/return'
+      fullPath: '/api/public/getpay/return'
+      preLoaderRoute: typeof ApiPublicGetpayReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/getpay/webhook': {
+      id: '/api/public/getpay/webhook'
+      path: '/api/public/getpay/webhook'
+      fullPath: '/api/public/getpay/webhook'
+      preLoaderRoute: typeof ApiPublicGetpayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/safepay/return': {
+      id: '/api/public/safepay/return'
+      path: '/api/public/safepay/return'
+      fullPath: '/api/public/safepay/return'
+      preLoaderRoute: typeof ApiPublicSafepayReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/safepay/webhook': {
+      id: '/api/public/safepay/webhook'
+      path: '/api/public/safepay/webhook'
+      fullPath: '/api/public/safepay/webhook'
+      preLoaderRoute: typeof ApiPublicSafepayWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface ReaderRouteRouteChildren {
+  ReaderAnnouncementsRoute: typeof ReaderAnnouncementsRoute
+  ReaderContactRoute: typeof ReaderContactRoute
+  ReaderNadiaNawazRoute: typeof ReaderNadiaNawazRoute
+  ReaderPdfsRoute: typeof ReaderPdfsRoute
+  ReaderPlansRoute: typeof ReaderPlansRoute
+  ReaderPlaylistsRoute: typeof ReaderPlaylistsRoute
+  ReaderRequestsRoute: typeof ReaderRequestsRoute
+  ReaderIndexRoute: typeof ReaderIndexRoute
+  ReaderAuthorsSlugRoute: typeof ReaderAuthorsSlugRoute
+  ReaderNovelsSlugRoute: typeof ReaderNovelsSlugRoute
+  ReaderReadSlugRoute: typeof ReaderReadSlugRoute
+  ReaderAuthorsIndexRoute: typeof ReaderAuthorsIndexRoute
+  ReaderNovelsIndexRoute: typeof ReaderNovelsIndexRoute
+}
+
+const ReaderRouteRouteChildren: ReaderRouteRouteChildren = {
+  ReaderAnnouncementsRoute: ReaderAnnouncementsRoute,
+  ReaderContactRoute: ReaderContactRoute,
+  ReaderNadiaNawazRoute: ReaderNadiaNawazRoute,
+  ReaderPdfsRoute: ReaderPdfsRoute,
+  ReaderPlansRoute: ReaderPlansRoute,
+  ReaderPlaylistsRoute: ReaderPlaylistsRoute,
+  ReaderRequestsRoute: ReaderRequestsRoute,
+  ReaderIndexRoute: ReaderIndexRoute,
+  ReaderAuthorsSlugRoute: ReaderAuthorsSlugRoute,
+  ReaderNovelsSlugRoute: ReaderNovelsSlugRoute,
+  ReaderReadSlugRoute: ReaderReadSlugRoute,
+  ReaderAuthorsIndexRoute: ReaderAuthorsIndexRoute,
+  ReaderNovelsIndexRoute: ReaderNovelsIndexRoute,
+}
+
+const ReaderRouteRouteWithChildren = ReaderRouteRoute._addFileChildren(
+  ReaderRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  ReaderRouteRoute: ReaderRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  LoginRoute: LoginRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiChatRoute: ApiChatRoute,
+  ApiPublicCoverSplatRoute: ApiPublicCoverSplatRoute,
+  ApiPublicGetpayReturnRoute: ApiPublicGetpayReturnRoute,
+  ApiPublicGetpayWebhookRoute: ApiPublicGetpayWebhookRoute,
+  ApiPublicSafepayReturnRoute: ApiPublicSafepayReturnRoute,
+  ApiPublicSafepayWebhookRoute: ApiPublicSafepayWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
