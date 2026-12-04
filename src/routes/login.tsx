@@ -55,16 +55,26 @@ function LoginPage() {
   // Already signed in: continue where the reader was.
   useEffect(() => {
     if (redirect) sessionStorage.setItem(RETURN_KEY, redirect);
-    const go = () => {
+    const go = async () => {
+      const { data: u } = await supabase.auth.getUser();
+      if (u.user) {
+        const { data: role } = await supabase
+          .from("user_roles").select("role").eq("user_id", u.user.id).eq("role", "admin").maybeSingle();
+        if (role) {
+          sessionStorage.removeItem(RETURN_KEY);
+          void navigate({ to: "/admin", replace: true });
+          return;
+        }
+      }
       const target = safeReaderReturn(sessionStorage.getItem(RETURN_KEY), window.location.origin);
       sessionStorage.removeItem(RETURN_KEY);
       void navigate({ to: target, replace: true });
     };
     void supabase.auth.getUser().then(({ data }) => {
-      if (data.user) go();
+      if (data.user) void go();
     });
     const { data } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "SIGNED_IN") go();
+      if (event === "SIGNED_IN") void go();
     });
     return () => data.subscription.unsubscribe();
   }, [navigate, redirect]);
