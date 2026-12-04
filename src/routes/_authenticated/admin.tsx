@@ -18,7 +18,8 @@ import { FreeMembersPanel } from "@/components/admin/FreeMembersPanel";
 import { UploadsPanel } from "@/components/admin/UploadsPanel";
 import { ProfilePanel } from "@/components/admin/ProfilePanel";
 import { PaymentNotificationsPanel } from "@/components/admin/PaymentNotificationsPanel";
-import { Megaphone, ShieldCheck, UserRound } from "lucide-react";
+import { BarChart3, Megaphone, ShieldCheck, UserRound } from "lucide-react";
+import { AnalyticsPanel } from "@/components/admin/AnalyticsPanel";
 import { AnnouncementsPanel } from "@/components/admin/AnnouncementsPanel";
 import { SecurityPanel } from "@/components/admin/SecurityPanel";
 import { supabase } from "@/integrations/supabase/client";
@@ -32,7 +33,7 @@ import {
   readSeenPaymentIds,
 } from "@/lib/payment-notifications";
 
-const TABS = ["novels", "uploads", "categories", "reviews", "messages", "pdfs", "plans", "free", "notifications", "profile", "announcements", "security"] as const;
+const TABS = ["novels", "uploads", "categories", "reviews", "messages", "pdfs", "plans", "free", "notifications", "profile", "announcements", "security", "analytics"] as const;
 type Tab = (typeof TABS)[number];
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -112,6 +113,7 @@ function AdminPage() {
   };
 
   const sections: { id: Tab; label: string; icon: typeof BookOpen; badge?: number }[] = [
+    { id: "analytics", label: "Analytics", icon: BarChart3 },
     { id: "novels", label: "Novels & episodes", icon: BookOpen },
     { id: "announcements", label: "Announcements", icon: Megaphone },
     { id: "uploads", label: "New on YouTube", icon: Youtube },
@@ -208,6 +210,7 @@ function AdminPage() {
           {tab === "profile" && <ProfilePanel />}
           {tab === "announcements" && <AnnouncementsPanel />}
           {tab === "security" && <SecurityPanel />}
+          {tab === "analytics" && <AnalyticsPanel />}
         </div>
       </div>
 

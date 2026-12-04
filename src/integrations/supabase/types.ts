@@ -769,6 +769,7 @@ export type Database = {
           views: number
         }[]
       }
+      get_owner_analytics: { Args: Record<PropertyKey, never>; Returns: Json }
       get_paid_rules: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -802,6 +803,21 @@ export type Database = {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      helper_find_reader: {
+        Args: { _email: string }
+        Returns: {
+          country_code: string
+          created_at: string
+          email: string
+          last_sign_in_at: string
+          user_id: string
+          username: string
+        }[]
+      }
+      helper_set_password: {
+        Args: { _email: string; _new_password: string }
         Returns: boolean
       }
       is_allowed_signup_email: { Args: { _email: string }; Returns: boolean }
@@ -848,7 +864,7 @@ export type Database = {
       verify_device_session: { Args: { _device_id: string }; Returns: boolean }
     }
     Enums: {
-      app_role: "admin" | "user"
+      app_role: "admin" | "user" | "helper"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -976,7 +992,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "user"],
+      app_role: ["admin", "user", "helper"],
     },
   },
 } as const

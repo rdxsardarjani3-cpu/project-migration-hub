@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { BookOpenText, Eye, EyeOff, Headphones, Loader2, MailCheck, ShieldCheck, Star } from "lucide-react";
+import { BookOpenText, Eye, EyeOff, Headphones, Loader2, MailCheck, MessageCircle, ShieldCheck, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { ALLOWED_EMAIL_HINT, isAllowedLoginEmail, createReaderAccount, safeReaderReturn, signInOnly, USERNAME_HINT } from "@/lib/login";
 import { cn } from "@/lib/utils";
+import { SUPPORT_WHATSAPP_DISPLAY, supportWhatsAppLink } from "@/lib/support";
 
 type LoginSearch = { redirect?: string; mode?: "signup" };
 const RETURN_KEY = "nf-login-return";
@@ -59,10 +60,16 @@ function LoginPage() {
       const { data: u } = await supabase.auth.getUser();
       if (u.user) {
         const { data: role } = await supabase
-          .from("user_roles").select("role").eq("user_id", u.user.id).eq("role", "admin").maybeSingle();
-        if (role) {
+          .from("user_roles").select("role").eq("user_id", u.user.id).in("role", ["admin", "helper"]);
+        const roles = (role ?? []).map((r) => r.role);
+        if (roles.includes("admin")) {
           sessionStorage.removeItem(RETURN_KEY);
           void navigate({ to: "/admin", replace: true });
+          return;
+        }
+        if (roles.includes("helper")) {
+          sessionStorage.removeItem(RETURN_KEY);
+          void navigate({ to: "/helping-zone", replace: true });
           return;
         }
       }
@@ -169,7 +176,7 @@ function LoginPage() {
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {forgot
-            ? "We'll email you a link to choose a new password."
+            ? "Message us on WhatsApp with your account email and we'll help you get back in."
             : mode === "signup"
               ? "Pick your username, country, email and password — join the Novels Forever community."
               : "Already have an account? Sign in with your email and password."}
@@ -197,7 +204,17 @@ function LoginPage() {
 
         <MemberCounts className="mt-6 lg:hidden" />
 
-        {resetSentTo ? (
+        {forgot ? (
+          <div className="mt-8 rounded-2xl border border-primary/40 bg-primary/5 p-6 text-center">
+            <MessageCircle className="mx-auto h-10 w-10 text-primary" />
+            <p className="mt-3 font-medium">Contact us on WhatsApp</p>
+            <p className="mt-1 text-sm text-muted-foreground">Send the email you signed up with to {SUPPORT_WHATSAPP_DISPLAY}. We'll set a new password for you.</p>
+            <Button variant="gold" size="xl" className="mt-4 w-full" asChild>
+              <a href={supportWhatsAppLink(email)} target="_blank" rel="noopener noreferrer"><MessageCircle /> Open WhatsApp</a>
+            </Button>
+            <Button variant="link" className="mt-2" onClick={() => setForgot(false)}>Back to sign in</Button>
+          </div>
+        ) : resetSentTo ? (
           <div className="mt-8 rounded-2xl border border-primary/40 bg-primary/5 p-6 text-center">
             <MailCheck className="mx-auto h-10 w-10 text-primary" />
             <p className="mt-3 font-medium">Check your inbox</p>

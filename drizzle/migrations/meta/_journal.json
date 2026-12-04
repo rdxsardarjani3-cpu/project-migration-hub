@@ -8,6 +8,20 @@
       "when": 1796369363784,
       "tag": "0000_novels_forever_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796372270450,
+      "tag": "0001_add_helper_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796372305019,
+      "tag": "0002_helping_zone_and_analytics",
+      "breakpoints": true
     }
   ]
 }
